@@ -95,6 +95,9 @@ body.loseFlash { animation:loseScreenFlash .5s ease-out; }
 .settingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0}
 .themeToggle{background:#393947;color:white;border:1px solid #555565;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer}
 body.light-mode{--bg:#eef0f6;--panel:#fff;--panel2:#f2f3f8;--line:#c8cad5;--muted:#555; background:radial-gradient(ellipse at top,#fff 0%,var(--bg) 58%);color:#171722}
+/* Ensure the username is readable in light mode, including iOS Safari */
+body.light-mode input#username.user,body.light-mode input#username.user:focus,body.light-mode input#username.user:active{background-color:#fff!important;color:#171722!important;-webkit-text-fill-color:#171722!important;caret-color:#171722!important;border-color:#8b8b9a!important;text-shadow:none!important;color-scheme:light!important;opacity:1!important}
+body.light-mode input#username.user::placeholder{color:#555566!important;-webkit-text-fill-color:#555566!important;opacity:1!important}
 body.light-mode .rules,body.light-mode .brainrotPanel{background:linear-gradient(145deg,#fff,#e8eaf2);box-shadow:0 8px 24px #0001}
 body.light-mode .brainrotCard,body.light-mode .dropdownOption,body.light-mode .dropdownToggle,body.light-mode .smallButton,body.light-mode .historyButton,body.light-mode .clearButton,body.light-mode .gear,body.light-mode .settingsGear,body.light-mode .keyboard,body.light-mode .settingsPanel{background:#fff;color:#171722;border-color:#c8cad5}
 body.light-mode .historyPanel{background:#fff;border-color:#c8cad5}
