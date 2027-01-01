@@ -11,8 +11,8 @@ button{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#202033 0%,var(--bg) 58%);color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 14px 90px}
 h1{letter-spacing:5px;margin:0 0 14px;font-size:clamp(25px,5vw,34px);text-align:center;text-shadow:0 3px 18px #0008}
-.user{background:var(--panel);color:#fff!important;-webkit-text-fill-color:#fff;caret-color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;width:190px;font:16px Arial;letter-spacing:2px;outline:none}
-.user::placeholder{color:#888899;-webkit-text-fill-color:#888899}
+.user{background:#fff!important;color:#171722!important;-webkit-text-fill-color:#171722!important;caret-color:#25894c;border:1px solid #8b8b9a;border-radius:9px;padding:10px;text-align:center;width:190px;font:16px Arial;letter-spacing:2px;outline:none}
+.user::placeholder{color:#686879!important;-webkit-text-fill-color:#686879!important}
 .topLayout{display:grid;grid-template-columns:minmax(112px,.75fr) minmax(0,1.6fr);gap:10px;width:min(100%,570px);margin-top:18px;align-items:stretch}
 .rules,.brainrotPanel{background:linear-gradient(145deg,#282836,#1e1e29);border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 8px 24px #0003}
 .rules{text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.8;font-size:13px}
@@ -103,6 +103,9 @@ body.light-mode .historyDetails,body.light-mode small{color:#555}
 body.light-mode .resultCard{background:linear-gradient(145deg,#fff,#e8eaf2);color:#171722}
 body.light-mode .resultSubtitle{color:#444}
 body.light-mode .keyRow button{background:#e1e3ec;color:#171722;border-color:#c4c7d3}
+/* Keep the action keys clearly colored in both themes */
+.keyRow .enterKey,body.light-mode .keyRow .enterKey{background:#25894c!important;color:#fff!important;border-color:#35b96b!important}
+.keyRow .deleteKey,body.light-mode .keyRow .deleteKey{background:#c93636!important;color:#fff!important;border-color:#f05b5b!important}
 
 </style>
 </head>
