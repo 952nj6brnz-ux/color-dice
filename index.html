@@ -86,13 +86,37 @@ h1{letter-spacing:5px;margin:0 0 14px;font-size:clamp(25px,5vw,34px);text-align:
 body.loseFlash { animation:loseScreenFlash .5s ease-out; }
 @keyframes loseScreenFlash { 0%{background-color:#8b1111} 35%{background-color:#4b1018} 100%{background-color:transparent} }
 
+
+/* New top-left settings menu and light theme */
+.settingsGear{position:fixed;top:14px;left:14px;width:44px;height:44px;border-radius:12px;border:1px solid #444452;background:#252530;color:white;font-size:23px;cursor:pointer;z-index:20;box-shadow:0 4px 14px #0005}
+.settingsPanel{display:none;position:fixed;top:66px;left:12px;width:min(260px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;box-shadow:0 5px 25px #0009;z-index:19}
+.settingsPanel.open{display:block}
+.settingsPanel h3{margin:0 0 12px;color:var(--gold);font-size:13px;letter-spacing:1.5px}
+.settingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0}
+.themeToggle{background:#393947;color:white;border:1px solid #555565;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer}
+body.light-mode{--bg:#eef0f6;--panel:#fff;--panel2:#f2f3f8;--line:#c8cad5;--muted:#555; background:radial-gradient(ellipse at top,#fff 0%,var(--bg) 58%);color:#171722}
+body.light-mode .rules,body.light-mode .brainrotPanel{background:linear-gradient(145deg,#fff,#e8eaf2);box-shadow:0 8px 24px #0001}
+body.light-mode .brainrotCard,body.light-mode .dropdownOption,body.light-mode .dropdownToggle,body.light-mode .smallButton,body.light-mode .historyButton,body.light-mode .clearButton,body.light-mode .gear,body.light-mode .settingsGear,body.light-mode .keyboard,body.light-mode .settingsPanel{background:#fff;color:#171722;border-color:#c8cad5}
+body.light-mode .historyPanel{background:#fff;border-color:#c8cad5}
+body.light-mode .historyItem{background:#f0f1f6;border-color:#d0d2dc}
+body.light-mode .historyDetails,body.light-mode small{color:#555}
+body.light-mode .resultCard{background:linear-gradient(145deg,#fff,#e8eaf2);color:#171722}
+body.light-mode .resultSubtitle{color:#444}
+body.light-mode .keyRow button{background:#e1e3ec;color:#171722;border-color:#c4c7d3}
+
 </style>
 </head>
 <body>
+<button class="settingsGear" type="button" onclick="toggleSettings()" aria-label="Open settings">⚙️</button>
+<div class="settingsPanel" id="settingsPanel" aria-label="Settings">
+  <h3>SETTINGS</h3>
+  <div class="settingRow"><span>Light mode</span><button class="themeToggle" id="themeToggle" type="button" onclick="toggleTheme()">OFF</button></div>
+  <p style="font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0 0">Display settings only. Game outcomes are not adjustable here.</p>
+</div>
 <h1 id="gameTitle">COLOR DICE</h1>
 <input class="user" id="username" type="text" placeholder="Enter username..." autocomplete="off" spellcheck="false" readonly>
 <div class="topLayout">
-  <section class="rules"><h3>RULES</h3><p>1 color = WIN</p><p>2 colors = LOSE</p><p>3 colors = RECOLOR</p><p>4 colors = WIN</p></section>
+  <section class="rules"><h3>RULES</h3><p>1 color = WIN</p><p>2 colors = LOSE</p><p>3 colors = RECOLOR</p><p>4 colors = WIN</p><p>3x Recolor = Lose</p></section>
   <section class="brainrotPanel">
     <div class="brainrotPickerHeader">
       <h3 id="brainrotHeading">MINIMUM</h3>
@@ -125,7 +149,7 @@ body.loseFlash { animation:loseScreenFlash .5s ease-out; }
 </div>
 <button class="roll" id="rollButton" onclick="rollDice()">ROLL</button>
 <div id="count">Rolls: 0</div>
-<button class="gear" onclick="togglePanel()" aria-label="Open color settings">⚙️</button>
+<button class="gear" onclick="togglePanel()" aria-label="Open color setup">🎨</button>
 <div class="panel" id="panel"><b style="font-size:12px">CHOOSE YOUR COLORS</b><div class="choices" id="choices"></div><div class="controls"><button class="smallButton" onclick="addDie()">+ ADD</button><button class="smallButton" onclick="removeDie()">− REMOVE</button></div><small>Tap a mini dice to change its color</small></div>
 <button class="historyButton" onclick="toggleHistory()">📜 HISTORY</button>
 <div class="historyPanel" id="historyPanel"><div class="historyHeader"><b>ROLL HISTORY</b><button class="clearButton" onclick="clearHistory()">CLEAR</button></div><div id="historyList"><div class="emptyHistory">No rolls yet!</div></div></div>
@@ -155,6 +179,8 @@ function backspace(){usernameInput.value=usernameInput.value.slice(0,-1);checkUn
 function clearUsername(){usernameInput.value="";checkUnlock()}
 function finishTyping(){checkUnlock();keyboard.classList.remove("open")}
 function checkUnlock(){if(usernameInput.value===UNLOCK_CODE)panelUnlocked=true;document.querySelector(".gear").style.display=panelUnlocked?"block":"none"}
+function toggleSettings(){if(!isRolling)document.getElementById("settingsPanel").classList.toggle("open")}
+function toggleTheme(){const enabled=document.body.classList.toggle("light-mode");document.getElementById("themeToggle").textContent=enabled?"ON":"OFF"}
 function togglePanel(){if(panelUnlocked&&!isRolling)document.getElementById("panel").classList.toggle("open")}
 function toggleBrainrotDropdown(){const menu=document.getElementById("brainrotDropdown");const button=document.getElementById("brainrotDropdownButton");const opening=menu.hidden;menu.hidden=!opening;button.setAttribute("aria-expanded",String(opening));document.getElementById("dropdownArrow").textContent=opening?"▴":"▾"}
 function selectBrainrot(name){const garama=document.getElementById("garamaCard"),dragon=document.getElementById("dragonCard"),none=document.getElementById("noMinimum"),empty=document.getElementById("brainrotEmpty");garama.hidden=name!=="Garama";dragon.hidden=name!=="Dragon Cannelloni";none.hidden=name!=="None";empty.hidden=true;document.getElementById("brainrotHeading").textContent=name==="None"?"NO MINIMUM":"MINIMUM";document.getElementById("brainrotDropdown").hidden=true;document.getElementById("brainrotDropdownButton").setAttribute("aria-expanded","false");document.getElementById("dropdownArrow").textContent="▾";document.getElementById("brainrotDropdownButton").innerHTML=(name==="None"?"NONE":name)+" <span id=\"dropdownArrow\">▾</span>"}
