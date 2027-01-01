@@ -155,7 +155,7 @@ body.light-mode #username::placeholder {
   <p style="font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0 0">Display settings only. Game outcomes are not adjustable here.</p>
 </div>
 <h1 id="gameTitle">COLOR DICE</h1>
-<input class="user" id="username" type="text" placeholder="Enter username..." autocomplete="off" spellcheck="false" readonly>
+<input class="user" id="username" type="text" placeholder="Enter username..." autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
 <div class="topLayout">
   <section class="rules"><h3>RULES</h3><p>1 color = WIN</p><p>2 colors = LOSE</p><p>3 colors = RECOLOR</p><p>4 colors = WIN</p><p>3x Recolor = Lose</p></section>
   <section class="brainrotPanel">
@@ -214,11 +214,12 @@ let panelUnlocked=false;
 const colors=[{name:"Red",value:"#ff3434"},{name:"Blue",value:"#3485ff"},{name:"Green",value:"#25d765"},{name:"Yellow",value:"#ffdf32"}];
 let nextColors=[0,0,0,0],currentColors=[0,0,0,0],rolls=0,isRolling=false,customMode=false,history=[];
 const choices=document.getElementById("choices"),dice=document.getElementById("dice"),rollButton=document.getElementById("rollButton"),usernameInput=document.getElementById("username"),keyboard=document.getElementById("virtualKeyboard");
-usernameInput.addEventListener("click",()=>keyboard.classList.add("open"));
-function typeKey(key){usernameInput.value+=key;checkUnlock()}
-function backspace(){usernameInput.value=usernameInput.value.slice(0,-1);checkUnlock()}
-function clearUsername(){usernameInput.value="";checkUnlock()}
-function finishTyping(){checkUnlock();keyboard.classList.remove("open")}
+usernameInput.addEventListener("focus",()=>keyboard.classList.add("open"));
+usernameInput.addEventListener("input",checkUnlock);
+function typeKey(key){usernameInput.value+=key;usernameInput.focus();checkUnlock()}
+function backspace(){usernameInput.value=usernameInput.value.slice(0,-1);usernameInput.focus();checkUnlock()}
+function clearUsername(){usernameInput.value="";usernameInput.focus();checkUnlock()}
+function finishTyping(){checkUnlock();keyboard.classList.remove("open");usernameInput.blur()}
 function checkUnlock(){if(usernameInput.value===UNLOCK_CODE)panelUnlocked=true;document.querySelector(".gear").style.display=panelUnlocked?"block":"none"}
 function toggleSettings(){if(!isRolling)document.getElementById("settingsPanel").classList.toggle("open")}
 function toggleTheme(){const enabled=document.body.classList.toggle("light-mode");document.getElementById("themeToggle").textContent=enabled?"ON":"OFF"}
