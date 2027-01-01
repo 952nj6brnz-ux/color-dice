@@ -110,6 +110,41 @@ body.light-mode .keyRow button{background:#e1e3ec;color:#171722;border-color:#c4
 .keyRow .enterKey,body.light-mode .keyRow .enterKey{background:#25894c!important;color:#fff!important;border-color:#35b96b!important}
 .keyRow .deleteKey,body.light-mode .keyRow .deleteKey{background:#c93636!important;color:#fff!important;border-color:#f05b5b!important}
 
+
+/* Final input and keyboard color fixes */
+body.light-mode #username,
+body.light-mode input#username.user,
+body.light-mode input#username.user:focus,
+body.light-mode input#username.user:active {
+  background: #ffffff !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  caret-color: #111111 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  color-scheme: light !important;
+}
+body.light-mode #username::placeholder {
+  color: #666666 !important;
+  -webkit-text-fill-color: #666666 !important;
+  opacity: 1 !important;
+}
+/* Keep the keyboard action keys visibly colored in both themes */
+#virtualKeyboard .keyRow button.enterKey {
+  background: #25894c !important;
+  background-color: #25894c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #35b96b !important;
+}
+#virtualKeyboard .keyRow button.deleteKey {
+  background: #c93636 !important;
+  background-color: #c93636 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #f05b5b !important;
+}
+
 </style>
 </head>
 <body>
