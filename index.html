@@ -41,7 +41,7 @@ h1{letter-spacing:5px;margin:0 0 14px;font-size:clamp(25px,5vw,34px);text-align:
 .roll:hover:not(:disabled){transform:translateY(-2px)}
 #count{color:var(--muted);margin:14px 0 0;font-size:13px}
 .gear{display:none;position:fixed;bottom:15px;left:15px;width:44px;height:44px;border-radius:12px;border:1px solid #444452;background:#252530;color:white;font-size:23px;cursor:pointer;z-index:10}
-.panel{display:none;position:fixed;bottom:68px;left:12px;width:220px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center;box-shadow:0 5px 25px #0009;z-index:9}
+.panel{display:none;position:fixed;bottom:68px;left:12px;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - 85px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center;box-shadow:0 5px 25px #0009;z-index:9}
 .panel.open{display:block}
 .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:10px 0}
 .choice{width:32px;height:32px;border:2px solid #ffffff70;border-radius:8px;cursor:pointer}
@@ -125,16 +125,6 @@ body.light-mode .keyRow button{background:#e1e3ec;color:#171722;border-color:#c4
 <div class="settingsPanel" id="settingsPanel" aria-label="Settings">
   <h3>SETTINGS</h3>
   <div class="settingRow"><span>Light mode</span><button class="themeToggle" id="themeToggle" type="button" onclick="toggleTheme()">OFF</button></div>
-  <div class="oddsHeading">ROLL CHANCES</div>
-  <div class="oddsRow"><label for="winChance">WIN chance</label><input id="winChance" type="number" min="0" max="100" step="1" value="50"></div>
-  <div class="oddsRow"><label for="loseChance">LOSE chance</label><input id="loseChance" type="number" min="0" max="100" step="1" value="25"></div>
-  <div class="oddsRow"><label for="recolorChance">RECOLOR chance</label><input id="recolorChance" type="number" min="0" max="100" step="1" value="25"></div>
-  <div class="oddsTotal valid" id="oddsTotal">Total: 100% ✓</div>
-  <div class="settingsActions">
-    <button class="smallButton" type="button" onclick="resetOdds()">RESET</button>
-    <button class="smallButton" type="button" onclick="closeSettings()">DONE</button>
-  </div>
-  <p class="oddsNote">All three chances must add up to exactly 100%. Your changes affect the actual roll results.</p>
 </div>
 
 <h1 id="gameTitle">COLOR DICE</h1>
@@ -176,8 +166,21 @@ body.light-mode .keyRow button{background:#e1e3ec;color:#171722;border-color:#c4
 <button class="roll" id="rollButton" onclick="rollDice()">ROLL</button>
 <div id="count">Rolls: 0</div>
 
-<button class="gear" onclick="togglePanel()" aria-label="Open color setup">🎨</button>
+<button class="gear" onclick="togglePanel()" aria-label="Open secret settings">🎨</button>
 <div class="panel" id="panel">
+  <b style="font-size:12px">SECRET SETTINGS</b>
+
+  <div class="oddsHeading">ROLL CHANCES</div>
+  <div class="oddsRow"><label for="winChance">WIN chance</label><input id="winChance" type="number" min="0" max="100" step="1" value="50"></div>
+  <div class="oddsRow"><label for="loseChance">LOSE chance</label><input id="loseChance" type="number" min="0" max="100" step="1" value="25"></div>
+  <div class="oddsRow"><label for="recolorChance">RECOLOR chance</label><input id="recolorChance" type="number" min="0" max="100" step="1" value="25"></div>
+  <div class="oddsTotal valid" id="oddsTotal">Total: 100% ✓</div>
+  <div class="settingsActions">
+    <button class="smallButton" type="button" onclick="resetOdds()">RESET ODDS</button>
+  </div>
+  <p class="oddsNote">All three chances must add up to exactly 100%. Changes affect actual roll results.</p>
+
+  <hr style="border:0;border-top:1px solid var(--line);margin:13px 0">
   <b style="font-size:12px">CHOOSE YOUR COLORS</b>
   <div class="choices" id="choices"></div>
   <div class="controls">
